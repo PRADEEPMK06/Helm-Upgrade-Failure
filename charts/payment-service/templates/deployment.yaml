@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: payment-v2
+
+spec:
+  selector:
+    matchLabels:
+      app: payment-v2
+
+  template:
+    metadata:
+      labels:
+        app: payment-v2
+
+    spec:
+      containers:
+      - name: payment
+        image: nginx:latest
+        ports:
+        - containerPort: 80
